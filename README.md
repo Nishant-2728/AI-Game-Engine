@@ -16,37 +16,6 @@ src/
     ├── GameResult.h
     ├── Move.h
     └── Player.h
-```
-
-## Usage
-
-Create a Tic-Tac-Toe board:
-
-```cpp
-Board* board = start("TicTacToe");
-```
-
-Place a move:
-
-```cpp
-Player player("X");
-Move move(0, 0);
-move(board, player, move);
-```
-
-Check whether the game is over:
-
-```cpp
-GameResult* result = isComplete(board);
-bool over = result->getIsOver();
-std::string winner = result->getWinner();
-```
-
-For a draw, `winner` is `"-"`.
-
-## Game Rules
-
-The engine checks rows, columns, and both diagonals for a win. If all cells are filled without a winner, the game is a draw.
 
 ## Building
 
