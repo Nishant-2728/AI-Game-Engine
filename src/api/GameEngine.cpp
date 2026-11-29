@@ -1,43 +1,23 @@
-#include<iostream>
-#include<vector>
-#include<string>
+#include<bits/stdc++.h>
+#include "Board.h"
+#include "GameResult.h"
+#include "Move.h"
+#include "TicTacToeBoard.h"
+#include "Player.h"
 using namespace std;
 
-class Player{
-
-};
-
-class Board{
-public:
-    virtual ~Board()= default;
-};
-
-class TicTacToeBoard: public Board{
-public:
-    vector<vector<string>>cells= vector<vector<string>>(3,vector<string>(3));
-};
-
-class Move{
-
-};
-
-class GameResult{
-private:
-    bool isOver;
-    string winner;
-public:
-    GameResult(bool isOver, string winner){
-        this->isOver= isOver;
-        this->winner= winner;
-    }
-};
 
 Board* start(){
     return new Board();
 }
 
 void move(Board* board, Player player, Move move){
+    if(TicTacToeBoard* board1= dynamic_cast<TicTacToeBoard*>(board)){
 
+    }
+    else{
+        throw in();
+    }
 }
 
 GameResult* isComplete(Board* board){
@@ -46,9 +26,9 @@ GameResult* isComplete(Board* board){
         bool rowComplete;
         for(int i=0;i<3;i++){
             rowComplete= true;
-            firstCharacter= board1->cells[i][0];
+            firstCharacter= board1->getCell(i,0);
             for(int j=1;j<3;j++){
-                if(board1->cells[i][j]!= firstCharacter){
+                if(board1->getCell(i,j)!= firstCharacter){
                     rowComplete= false;
                     break;
                 }
@@ -65,9 +45,9 @@ GameResult* isComplete(Board* board){
         bool colComplete;
         for(int i=0;i<3;i++){
             colComplete= true;
-            firstCharacter= board1->cells[0][i];
+            firstCharacter= board1->getCell(0,i);
             for(int j=1;j<3;j++){
-                if(board1->cells[j][i]!= firstCharacter){
+                if(board1->getCell(j,i)!= firstCharacter){
                     colComplete= false;
                     break;
                 }
@@ -84,8 +64,8 @@ GameResult* isComplete(Board* board){
         bool diagComplete;
         for(int i=0;i<3;i++){
             diagComplete= true;
-            firstCharacter= board1->cells[0][0];
-            if(board1->cells[i][i]!= firstCharacter){
+            firstCharacter= board1->getCell(0,0);
+            if(board1->getCell(i,i)!= firstCharacter){
                 diagComplete= false;
                 break;
             }
@@ -98,8 +78,8 @@ GameResult* isComplete(Board* board){
         bool revDiagComplete;
         for(int i=0;i<3;i++){
             revDiagComplete= true;
-            firstCharacter= board1->cells[0][2];
-            if(board1->cells[i][2-i]!= firstCharacter){
+            firstCharacter= board1->getCell(0,2);
+            if(board1->getCell(i,2-i)!= firstCharacter){
                 revDiagComplete= false;
                 break;
             }
@@ -112,7 +92,7 @@ GameResult* isComplete(Board* board){
         int countOfFilledCells=0;
         for(int i=0;i<3;i++){
             for(int j=0;j<3;j++){
-                if(board1->cells[j][i]!=""){
+                if(board1->getCell(j,i)!=""){
                     countOfFilledCells++;
                 }
             }
