@@ -1,5 +1,1 @@
-#include<bits/stdc++.h>
-
-class Player{
-
-};
+#include "Player.h"

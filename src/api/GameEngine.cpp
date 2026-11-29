@@ -7,16 +7,21 @@
 using namespace std;
 
 
-Board* start(){
-    return new Board();
+Board* start(string type){
+    if(type=="TicTacToe"){
+        return new TicTacToeBoard();
+    }
+    else{
+        throw invalid_argument("Type must be TicTacToe");
+    }
 }
 
 void move(Board* board, Player player, Move move){
     if(TicTacToeBoard* board1= dynamic_cast<TicTacToeBoard*>(board)){
-
+        board1->setCell(move.getCell(), player.symbol());
     }
     else{
-        throw in();
+        throw invalid_argument("Board must be a TicTacToeBoard");
     }
 }
 
